@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Keyword Tales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #efe5ff 0%, #d8ccff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(90, 46, 166, 0.15);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .magic-decoration {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background-color: #f2eaff;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .magic-decoration:before {
+            content: "✨";
+            position: absolute;
+            font-size: 80px;
+            top: 35px;
+            right: 35px;
+            transform: rotate(15deg);
+        }
+        .content { position: relative; z-index: 1; }
+        .app-icon { font-size: 48px; margin-bottom: 15px; color: #6a3dc7; }
+        h2 { color: #5a2ea6; margin-bottom: 10px; font-size: 28px; }
+        .subtitle { color: #7b5cd6; margin-bottom: 25px; font-size: 16px; }
+
+        .warning-box {
+            background-color: #fff4e6;
+            border-left: 4px solid #ff8c42;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-radius: 8px;
+        }
+        .warning-box h3 {
+            color: #ff6a00;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #d8ccff;
+            border-radius: 10px;
+            background-color: #f8f5ff;
+            font-size: 15px;
+        }
+
+        .delete-btn {
+            background: linear-gradient(to right, #e63946, #ff6b81);
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            font-size: 18px;
+        }
+
+        .confirmation-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #5a2ea6;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="magic-decoration"></div>
+
+    <!-- Delete Form -->
+    <div id="deleteForm" class="content">
+        <div class="app-icon"><i class="fas fa-book-dead"></i></div>
+        <h2>Delete Your Account</h2>
+        <p class="subtitle">Every story must end, but we hope you'll return for a new one someday.</p>
+
+        <div class="warning-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Important Notice</h3>
+            <p>Deleting your account will permanently erase all your stories, progress, and saved data.</p>
+        </div>
+
+        <input type="email" id="email" placeholder="Enter your registered email" required>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button class="delete-btn" onclick="showConfirmation()">
+            <i class="fas fa-trash-alt"></i> Confirm Account Deletion
+        </button>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div id="confirmation" class="confirmation-message" style="display: none;">
+        <div class="app-icon"><i class="fas fa-check-circle" style="color: #4caf50;"></i></div>
+        <h2>Account Deleted</h2>
+        <p>Your story has been removed from Keyword Tales.</p>
+        <a href="#" class="home-btn">Return to Home</a>
+    </div>
+
+</div>
+
+<script>
+function showConfirmation() {
+    document.getElementById("deleteForm").style.display = "none";
+    document.getElementById("confirmation").style.display = "block";
+}
+</script>
+
+</body>
+</html>
